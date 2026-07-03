@@ -1,0 +1,195 @@
+# Voxora — Project Context & Workflow Architecture
+
+## What is Voxora?
+Voxora is a B2B lead generation agency that helps 
+skilled trades staffing agencies (companies that place 
+electricians, welders, plumbers, HVAC technicians, and 
+construction workers) connect directly with contractors 
+and construction firms that are actively hiring right now.
+
+The core service: cold email outreach on behalf of 
+staffing agency clients, so they stop relying on 
+referrals and start getting meetings booked automatically.
+
+---
+
+## Tech Stack
+- n8n: automation engine (all 3 workflows run here)
+- Supabase: database (stores all leads and campaign data)
+- Spacemail SMTP: 20 email inboxes for sending
+- Google Sheets: source of lead lists
+- HTML/JS Dashboard: client-facing results page (coming soon)
+
+---
+
+## Database Structure (Supabase)
+
+Table: leads
+- id
+- campaign_id (currently 6)
+- first_name
+- company
+- email
+- status: sent / followup_1 / followup_2 / followup_3 / replied / archived
+- template: A / B / C
+- sender: which of the 20 inboxes sent the email
+- sent_at: timestamp of original send
+- replied_at: timestamp of reply
+- followup_count: 0 / 1 / 2 / 3
+
+---
+
+## The 20 Sending Inboxes (SMTP)
+
+Rotating across 4 domains to protect deliverability:
+
+voxora.agency:  Ava, Chloe, Ella, Grace, Lily
+voxora.team:    Emma, Mia, Olivia, Sophia, Zoe
+voxora.work:    Claire, Ella, Ivy, Ruby, Stella
+voxora.works:   Alice, Eva, Julia, Leah, Sarah
+
+Each inbox signs off as: [First Name] | Voxora
+
+---
+
+## The 3 Email Templates (Cold Outreach)
+
+Template A — Pain angle:
+Subject: still waiting on referrals, {{firstName}}?
+Hook: "How many contractors actively hiring electricians 
+and welders right now have no idea {{company}} exists?"
+
+Template B — Mirror angle:
+Subject: honest question, {{firstName}}
+Hook: "If {{company}}'s referrals stopped tomorrow — 
+how many weeks before the pipeline goes quiet?"
+
+Template C — FOMO angle:
+Subject: {{company}} — are you seeing these?
+Hook: "Every week, contractors post urgent openings for 
+electricians and welders — and fill them before most 
+staffing agencies even find out they existed."
+
+All templates end with:
+CTA: "Want me to send a 2-minute overview with a few 
+real examples?"
+
+---
+
+## Workflow 1 — Cold Email Sending
+
+Trigger: Manual
+Purpose: Send initial cold emails to leads from 
+Google Sheet and record each send in Supabase.
+
+Flow:
+Manual Trigger
+→ Google Sheets (get leads list)
+→ Loop Over Items (one lead at a time)
+→ Switch Template (A/B/C rotating by index % 3)
+→ Template A / B / C (set subject + emailBody)
+→ Switch Sender (20 inboxes rotating by index % 20)
+→ Email Send (SMTP — appends [Name] | Voxora signature)
+→ Supabase Insert (records: email, name, company, 
+   status=sent, template, sender, sent_at, campaign_id=6)
+→ Wait (random 3-5 minutes for safety)
+→ Loop back
+
+Key design decisions:
+- Supabase Insert comes AFTER email send (not before)
+  to avoid overwriting $json before the email nodes
+- Signature is added in each email node, not in templates
+- Template is calculated as:
+  ['A','B','C'][index % 3]
+- Sender is calculated as:
+  ['voxora.agency 1'...][index % 20]
+
+---
+
+## Workflow 2 — Reply Detection
+
+Trigger: Automatic (each IMAP node polls hourly)
+Purpose: Detect when a lead replies and update 
+their status in Supabase to "replied".
+
+Flow:
+20 IMAP nodes (one per inbox, postProcessAction: read)
+→ Each connects independently to Supabase GET Lead
+→ HTTP GET: search leads table by sender email address
+→ IF Lead Found (check Array.isArray($json) && 
+   $json.length > 0 && $json[0].email !== undefined)
+→ Supabase PATCH: status = replied, replied_at = now()
+
+Key design decisions:
+- No Schedule Trigger or Merge node
+  (IMAP nodes are triggers themselves)
+- postProcessAction: "read" prevents reprocessing 
+  the same emails every hour
+- from address extracted with optional chaining:
+  $json.from?.value?.[0]?.address ?? $json.from?.text
+
+---
+
+## Workflow 3 — Automated Follow-ups
+
+Trigger: Schedule (daily at 9AM, cron: 0 9 * * *)
+Purpose: Automatically send follow-up emails to leads 
+who haven't replied, based on days since original send.
+
+Follow-up schedule:
+- Day 3:  followup_1 (social proof angle)
+- Day 7:  followup_2 (check-in angle)
+- Day 12: followup_3 (break-up email)
+- Day 13: archive (stop contacting)
+
+Flow:
+Schedule Trigger
+→ Supabase GET Leads 
+  (filter: status in sent/followup_1/followup_2, 
+   campaign_id = 6)
+→ Split Array (Code node: splits JSON array into 
+   individual items for the loop)
+→ Loop Over Leads
+→ Decide Action (Code node: calculates daysDiff 
+   from sent_at, checks followup_count, returns action)
+→ Switch Action (followup_1 / followup_2 / 
+   followup_3 / archive / skip)
+→ Set F1 / Set F2 / Set F3 (set subject + emailBody,
+   includeOtherFields: true to preserve lead data)
+→ Archive Lead (PATCH status=archived if action=archive)
+→ Switch Sender (match lead.sender to correct inbox)
+→ Email Send FU (same inbox as original send)
+→ Supabase Update Followup 
+  (PATCH: status=newStatus, followup_count+1)
+→ Wait (random 3-5 minutes)
+→ Loop back
+
+Key design decisions:
+- Split Array node is a Code node (not Split Out) 
+  because Supabase returns a JSON array as one item:
+  const leads = $input.first().json;
+  return leads.map(lead => ({ json: lead }));
+- Switch Sender matches lead.sender string 
+  (e.g. "voxora.agency 2") to the correct SMTP credential
+- Supabase Update URL: 
+  ?email=eq.{{ $json.email }} (single ? not double)
+- jsonBody for update:
+  {"status": "{{$json.newStatus}}", 
+   "followup_count": {{($json.followupCount||0)+1}}}
+
+---
+
+## Current Status
+- Workflow 1: ✅ Working and tested
+- Workflow 2: ✅ Working and tested  
+- Workflow 3: ⚠️ Built, needs final fix on 
+  Supabase Update Followup node (URL and JSON body)
+
+## What We Need Next
+Fix Workflow 3 Supabase Update Followup node, 
+then build the client-facing HTML Dashboard 
+that reads from Supabase and shows:
+- Sent count
+- Replied count  
+- Follow-up counts
+- Lead table with status

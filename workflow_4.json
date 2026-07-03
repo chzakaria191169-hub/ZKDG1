@@ -1,0 +1,121 @@
+{
+  "name": "Flow 4 — New Client Onboarding",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-800, 400],
+      "id": "flow4-0001",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "client-email", "name": "clientEmail", "value": "client@example.com", "type": "string" },
+            { "id": "client-password", "name": "clientPassword", "value": "ChangeMe123", "type": "string" },
+            { "id": "client-company", "name": "clientCompany", "value": "Client Company Name", "type": "string" },
+            { "id": "client-name", "name": "clientName", "value": "Client First Name", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-560, 400],
+      "id": "flow4-0002",
+      "name": "Set Client Data"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://pocijnvpsxivxvvzfiev.supabase.co/auth/v1/admin/users",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM" },
+            { "name": "Authorization", "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"email\": \"{{ $json.clientEmail }}\",\n  \"password\": \"{{ $json.clientPassword }}\",\n  \"email_confirm\": true,\n  \"user_metadata\": {\n    \"name\": \"{{ $json.clientName }}\",\n    \"company\": \"{{ $json.clientCompany }}\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [-320, 400],
+      "id": "flow4-auth",
+      "name": "Supabase Create Auth User"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://pocijnvpsxivxvvzfiev.supabase.co/rest/v1/clients",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM" },
+            { "name": "Authorization", "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM" },
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "Prefer", "value": "return=minimal" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"email\": \"{{ $('Set Client Data').item.json.clientEmail }}\",\n  \"password\": \"{{ $('Set Client Data').item.json.clientPassword }}\",\n  \"company_name\": \"{{ $('Set Client Data').item.json.clientCompany }}\",\n  \"created_at\": \"{{ $now }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [-80, 400],
+      "id": "flow4-insert",
+      "name": "Supabase Insert DB Client"
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Voxora Team\" <ava@voxora.agency>",
+        "toEmail": "={{ $('Set Client Data').item.json.clientEmail }}",
+        "subject": "Welcome to Voxora — Your Dashboard Access",
+        "emailFormat": "text",
+        "text": "=Hi {{ $('Set Client Data').item.json.clientName }},\n\nYour Voxora dashboard is ready. Here are your login details:\n\nEmail: {{ $('Set Client Data').item.json.clientEmail }}\nPassword: {{ $('Set Client Data').item.json.clientPassword }}\nDashboard: https://voxora-dashboard.netlify.app\n\nYou'll be able to track your campaign results live — sent emails, replies, and follow-ups — all in one place.\n\nIf you have any questions, just reply to this email.\n\nZakaria | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [160, 400],
+      "id": "flow4-email",
+      "name": "Send Welcome Email",
+      "credentials": {
+        "smtp": {
+          "id": "DKyZrIBQ27Bsb8tn",
+          "name": "voxora.agency 1"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Set Client Data", "type": "main", "index": 0 }]]
+    },
+    "Set Client Data": {
+      "main": [[{ "node": "Supabase Create Auth User", "type": "main", "index": 0 }]]
+    },
+    "Supabase Create Auth User": {
+      "main": [[{ "node": "Supabase Insert DB Client", "type": "main", "index": 0 }]]
+    },
+    "Supabase Insert DB Client": {
+      "main": [[{ "node": "Send Welcome Email", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "wf4-onboarding-v2"
+}

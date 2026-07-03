@@ -1,0 +1,806 @@
+{
+  "name": "الثاني",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        1056
+      ],
+      "id": "08b8c35d-8bca-4384-9aa6-1898129f1382",
+      "name": "IMAP ava@voxora.agency",
+      "credentials": {
+        "imap": {
+          "id": "jd6qevJs3V9fsdTi",
+          "name": "ava@voxora.agency"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        1200
+      ],
+      "id": "cc36d1d1-67dd-4b8b-93f9-1a055b86c8b1",
+      "name": "IMAP chloe@voxora.agency",
+      "credentials": {
+        "imap": {
+          "id": "CTQDWcPFPEDlEPd1",
+          "name": "chloe@voxora.agency"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        1344
+      ],
+      "id": "0900aaa0-7c63-4833-bb6d-a0221076bdd2",
+      "name": "IMAP ella@voxora.agency",
+      "credentials": {
+        "imap": {
+          "id": "mYGgOPlixFk3llBn",
+          "name": "ella@voxora.agency"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        1488
+      ],
+      "id": "7e7efe90-1059-4ae6-98bd-415ec917c3d4",
+      "name": "IMAP grace@voxora.agency1",
+      "credentials": {
+        "imap": {
+          "id": "hxS7tQCGmd3mcSn2",
+          "name": "grace@voxora.agency"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        1616
+      ],
+      "id": "05684b74-4f55-4b1e-b61d-f46d88bf952e",
+      "name": "IMAP lily@voxora.agency",
+      "credentials": {
+        "imap": {
+          "id": "27x6f4nN9IQrjLl6",
+          "name": "lily@voxora.agency"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        1024
+      ],
+      "id": "50ae8f5f-b77b-49b6-8039-05b691371425",
+      "name": "IMAP emma@voxora.team",
+      "credentials": {
+        "imap": {
+          "id": "W6pgfFD0PcMM25rd",
+          "name": "emma@voxora.team"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        1168
+      ],
+      "id": "c320ea09-75cc-4ba6-8e62-8744f7e2f4b2",
+      "name": "IMAP mia@voxora.team",
+      "credentials": {
+        "imap": {
+          "id": "7PZ2f2AvYHQiH3pv",
+          "name": "mia@voxora.team"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        1312
+      ],
+      "id": "515a786f-cff2-466f-a630-a959e4fa7225",
+      "name": "IMAP olivia@voxora.team",
+      "credentials": {
+        "imap": {
+          "id": "d1p6ey6kgGT65XeS",
+          "name": "olivia@voxora.team"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        1440
+      ],
+      "id": "f4d9c605-719a-4395-9b48-ecdcc968338b",
+      "name": "IMAP sophia@voxora.team",
+      "credentials": {
+        "imap": {
+          "id": "CHF9IG0gRZCl57HX",
+          "name": "sophia@voxora.team"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1664,
+        1584
+      ],
+      "id": "2efd708a-2233-4884-afa1-cbb9d977e057",
+      "name": "IMAP zoe@voxora.team",
+      "credentials": {
+        "imap": {
+          "id": "LDMo0TIFMfpP3KqI",
+          "name": "zoe@voxora.team"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2096,
+        1872
+      ],
+      "id": "56c806a1-3769-4116-b168-53acc449a6d1",
+      "name": "IMAP claire@voxora.work",
+      "credentials": {
+        "imap": {
+          "id": "FmjjhydnLcTDs1wt",
+          "name": "claire@voxora.work"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2096,
+        2016
+      ],
+      "id": "18ec748f-d3d1-464f-be7a-983e64521ffb",
+      "name": "IMAP ella@voxora.work",
+      "credentials": {
+        "imap": {
+          "id": "eMgfKUH2Oyz96LdR",
+          "name": "ella@voxora.work"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2096,
+        2144
+      ],
+      "id": "7bd2a097-3602-4c9b-941e-a36c23c28610",
+      "name": "IMAP ivy@voxora.work",
+      "credentials": {
+        "imap": {
+          "id": "ite1pACtfWQfHX49",
+          "name": "ivy@voxora.work"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2096,
+        2288
+      ],
+      "id": "21b4e839-d297-4118-a84c-648bf0840c19",
+      "name": "IMAP ruby@voxora.work",
+      "credentials": {
+        "imap": {
+          "id": "9zHTTL8MHZ5rLQGL",
+          "name": "ruby@voxora.work"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        2096,
+        2432
+      ],
+      "id": "31c40549-734c-4ed9-b5c8-c0a9883b7f60",
+      "name": "IMAP stella@voxora.work",
+      "credentials": {
+        "imap": {
+          "id": "F2aNgAjVfFOh4mIj",
+          "name": "stella@voxora.work"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1696,
+        1872
+      ],
+      "id": "62bb7ba6-1ad5-4407-b8ad-688214daf9b9",
+      "name": "IMAP alice@voxora.works",
+      "credentials": {
+        "imap": {
+          "id": "wtAZFMUajQ9XbM77",
+          "name": "alice@voxora.works"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1696,
+        2016
+      ],
+      "id": "c57d1e48-1167-4d2e-85df-f9a66d0f6369",
+      "name": "IMAP eva@voxora.works",
+      "credentials": {
+        "imap": {
+          "id": "zLLMN20IZRGFToKZ",
+          "name": "eva@voxora.works"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1696,
+        2160
+      ],
+      "id": "9b296920-27eb-4ab6-ac36-d9a715338760",
+      "name": "IMAP julia@voxora.works",
+      "credentials": {
+        "imap": {
+          "id": "zdMSDf9cJmxDdYkv",
+          "name": "julia@voxora.works"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1696,
+        2304
+      ],
+      "id": "e700beed-9a66-4c6e-9096-c5b3d4fab58e",
+      "name": "IMAP leah@voxora.works",
+      "credentials": {
+        "imap": {
+          "id": "1WwpTc9hPox2mL2A",
+          "name": "leah@voxora.works"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        1696,
+        2448
+      ],
+      "id": "e7802bbc-968d-4d0c-969f-cbcadf5a5b97",
+      "name": "IMAP sarah@voxora.works",
+      "credentials": {
+        "imap": {
+          "id": "y5mHO1MpNqTux77o",
+          "name": "sarah@voxora.works"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://pocijnvpsxivxvvzfiev.supabase.co/rest/v1/leads?email=eq.{{ $json.from.match(/<(.+)>/)?.[1] ?? $json.from }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2400,
+        1664
+      ],
+      "id": "6746430a-6312-475c-ad01-c45ee48d5d6c",
+      "name": "Supabase GET Lead1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "lead-exists",
+              "leftValue": "={{ $json.email !== undefined && $json.email !== null }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2688,
+        1664
+      ],
+      "id": "f2e8af9a-a48a-449e-96a0-1332574c5e98",
+      "name": "IF Lead Found1"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://pocijnvpsxivxvvzfiev.supabase.co/rest/v1/leads?email=eq.{{ $('Supabase GET Lead1').item.json.email }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Prefer",
+              "value": "return=minimal"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"status\": \"replied\",\n  \"replied_at\": \"{{ $now }}\"\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3344,
+        1648
+      ],
+      "id": "fff970e5-4667-4c8b-8c8e-298bb0e6be67",
+      "name": "Supabase Update Replied"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "not-replied",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "replied",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "not-archived",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "archived",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3024,
+        1664
+      ],
+      "id": "9229f7ef-ac86-4b49-b937-1563085d5edb",
+      "name": "IF Status Valid"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "IMAP ava@voxora.agency": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP chloe@voxora.agency": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP ella@voxora.agency": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP grace@voxora.agency1": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP lily@voxora.agency": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP emma@voxora.team": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP mia@voxora.team": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP olivia@voxora.team": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP sophia@voxora.team": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP zoe@voxora.team": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP claire@voxora.work": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP ella@voxora.work": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP ivy@voxora.work": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP ruby@voxora.work": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP stella@voxora.work": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP alice@voxora.works": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP eva@voxora.works": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP julia@voxora.works": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP leah@voxora.works": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAP sarah@voxora.works": {
+      "main": [
+        [
+          {
+            "node": "Supabase GET Lead1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase GET Lead1": {
+      "main": [
+        [
+          {
+            "node": "IF Lead Found1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Lead Found1": {
+      "main": [
+        [
+          {
+            "node": "IF Status Valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Status Valid": {
+      "main": [
+        [
+          {
+            "node": "Supabase Update Replied",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e46636b2-f9d1-4e71-878f-53ac2b33aa82",
+  "meta": {
+    "instanceId": "38abbf6de4fa28b9f23808e040acf88f9861e9f835a8502479628a752ac8e80e"
+  },
+  "id": "6owIhHFxwNsZYamP",
+  "tags": []
+}

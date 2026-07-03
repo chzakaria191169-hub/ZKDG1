@@ -1,0 +1,1601 @@
+{
+  "name": "Workflow Sniper — لمايكرو لاول",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        2656,
+        4304
+      ],
+      "id": "eb3ea117-7a38-4e04-9def-17c3abefaec2",
+      "name": "When clicking 'Execute workflow'"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1GkCkMbphVRqndndSugsSRKtS6MeNcL_v7YkF6SFi8Nk",
+          "mode": "list",
+          "cachedResultName": "ZKDG1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GkCkMbphVRqndndSugsSRKtS6MeNcL_v7YkF6SFi8Nk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GkCkMbphVRqndndSugsSRKtS6MeNcL_v7YkF6SFi8Nk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2880,
+        4304
+      ],
+      "id": "2c51b02d-cf63-4dc2-8045-e21082ef6b3b",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2PcPi2hSi2CgrdKi",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3104,
+        4304
+      ],
+      "id": "43bff206-381d-4dcc-a40b-0253043f7060",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "snp-subject",
+              "name": "subject",
+              "value": "=quick question about {{ $('Get row(s) in sheet').item.json['Company'] }}",
+              "type": "string"
+            },
+            {
+              "id": "snp-body",
+              "name": "emailBody",
+              "value": "=Hi {{ $('Get row(s) in sheet').item.json['First Name'] }},\n\nNoticed {{ $('Get row(s) in sheet').item.json['Company'] }} has active job postings for skilled tradesmen right now.\n\nMost staffing agencies I speak with say the same thing — job boards are slow, referrals are unpredictable, and the best candidates are already placed before you even find out they're available.\n\nWe built a direct outreach system that puts skilled trades staffing agencies in front of qualified tradespeople before they start looking elsewhere.\n\nWorth a 2-minute look at how it works?",
+              "type": "string"
+            },
+            {
+              "id": "snp-template",
+              "name": "templateUsed",
+              "value": "X",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3376,
+        4304
+      ],
+      "id": "d99ee143-7acf-4b57-b3f1-52c01e9b188b",
+      "name": "Template X"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s0",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "0",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s2",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s3",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s4",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s5",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s6",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s7",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "7",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s8",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "8",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s9",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "9",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s10",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "10",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s11",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "11",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s12",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "12",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s13",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "13",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s14",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "14",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s15",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "15",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s16",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "16",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s17",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "17",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s18",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "18",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "s19",
+                    "leftValue": "={{ ($('Loop Over Items2').context['currentRunIndex'] % 20).toString() }}",
+                    "rightValue": "19",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3680,
+        4304
+      ],
+      "id": "0361af2c-8052-4bf8-b92c-271442687e2e",
+      "name": "Switch Inbox",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Ava Carter\" <ava@voxora.agency>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nAva | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4160,
+        3696
+      ],
+      "id": "7400eb4c-acc3-4f71-99b0-121dab3f3e01",
+      "name": "voxora.agency 1",
+      "webhookId": "e294d855-3d02-4dcc-bead-26338ebd37de",
+      "credentials": {
+        "smtp": {
+          "id": "DKyZrIBQ27Bsb8tn",
+          "name": "voxora.agency 1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Chloe Wilson\" <chloe@voxora.agency>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nChloe | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4160,
+        3872
+      ],
+      "id": "a9db6f6c-a790-4c26-bfeb-a1dde29546d6",
+      "name": "voxora.agency 2",
+      "webhookId": "00139975-0d76-4ac1-be8b-46bb600e53f6",
+      "credentials": {
+        "smtp": {
+          "id": "EZp9QaB9dRajcqlP",
+          "name": "voxora.agency 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Ella Thompson\" <ella@voxora.agency>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nElla | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4160,
+        4048
+      ],
+      "id": "887a4550-1cae-435f-8555-c12c70923b7d",
+      "name": "voxora.agency 3",
+      "webhookId": "35506a44-9f4f-41fc-93a7-c4ece0df2ab4",
+      "credentials": {
+        "smtp": {
+          "id": "wGwSIXLKKCYoCMyR",
+          "name": "voxora.agency 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Grace Walker\" <grace@voxora.agency>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nGrace | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4160,
+        4224
+      ],
+      "id": "8f3bdbf2-0de0-4ef5-8bd1-9cb0ce45af73",
+      "name": "voxora.agency 4",
+      "webhookId": "36e10f84-874e-49fa-ae29-cf01fe0bbca1",
+      "credentials": {
+        "smtp": {
+          "id": "zEeVA2A10GJ8wuE0",
+          "name": "voxora.agency 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Lily Brooks\" <lily@voxora.agency>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nLily | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4160,
+        4400
+      ],
+      "id": "9bceca87-245e-4e5c-8575-0673bbe2a67d",
+      "name": "voxora.agency 5",
+      "webhookId": "78aead59-e740-4f2b-8814-3016752347b2",
+      "credentials": {
+        "smtp": {
+          "id": "4Y6S7SY65xKP2IRa",
+          "name": "voxora.agency 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Emma Parker\" <emma@voxora.team>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nEmma | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4400,
+        3696
+      ],
+      "id": "13480f37-3277-4c9c-a846-830aad44c38f",
+      "name": "voxora.team 1",
+      "webhookId": "4424099f-0836-47a2-abdf-4b7349896405",
+      "credentials": {
+        "smtp": {
+          "id": "E86l8SiPsAmG9PDL",
+          "name": "voxora.team 1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Mia Bennett\" <mia@voxora.team>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nMia | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4400,
+        3872
+      ],
+      "id": "6d961b31-5dee-4413-ac1c-c62cda9571da",
+      "name": "voxora.team 2",
+      "webhookId": "994f4e27-d168-4c8a-905d-25e841c5ab51",
+      "credentials": {
+        "smtp": {
+          "id": "xBPcYSc0k8rsjsSn",
+          "name": "voxora.team 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Olivia Morgan\" <olivia@voxora.team>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nOlivia | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4400,
+        4048
+      ],
+      "id": "c24b5b82-fb34-43a7-9743-dc6a2aec08a4",
+      "name": "voxora.team 3",
+      "webhookId": "fcb853b1-6f18-4998-beb6-681b3c06eb03",
+      "credentials": {
+        "smtp": {
+          "id": "3eShyVnx5zZapmJe",
+          "name": "voxora.team 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Sophia Walker\" <sophia@voxora.team>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nSophia | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4400,
+        4224
+      ],
+      "id": "49df5c8b-8263-4c36-b879-024b7378078b",
+      "name": "voxora.team 4",
+      "webhookId": "6aec4be2-90af-44e6-abcc-8c04d2b1208e",
+      "credentials": {
+        "smtp": {
+          "id": "8P78jisOlZ8OD2xt",
+          "name": "voxora.team 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Zoe Collins\" <zoe@voxora.team>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nZoe | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4400,
+        4400
+      ],
+      "id": "e52d2800-1762-4096-8bc7-79e50ed4168e",
+      "name": "voxora.team 5",
+      "webhookId": "ced441e1-bd02-4d71-9d22-7daedf319071",
+      "credentials": {
+        "smtp": {
+          "id": "6h7yUxfEy1WofVFT",
+          "name": "voxora.team 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Claire Carter\" <claire@voxora.work>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nClaire | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4640,
+        3696
+      ],
+      "id": "6688e3d1-fadb-4e2e-b952-3eafea18d988",
+      "name": "voxora.work 1",
+      "webhookId": "4b5b3fad-52c2-4205-bb74-1f2a1f8aef3f",
+      "credentials": {
+        "smtp": {
+          "id": "c4pHHtNYSLsUfPGd",
+          "name": "voxora.work 1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Ella Walker\" <ella@voxora.work>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nElla | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4640,
+        3872
+      ],
+      "id": "b565fbc9-9848-4d7e-9e21-f048641a9d41",
+      "name": "voxora.work 2",
+      "webhookId": "952600e8-f571-45e3-9af2-726d204125ac",
+      "credentials": {
+        "smtp": {
+          "id": "9N5Hfz4hpAs5R2kr",
+          "name": "voxora.work 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Ivy Carter\" <ivy@voxora.work>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nIvy | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4640,
+        4048
+      ],
+      "id": "827d1f85-ce05-49fd-b5db-595505a143e2",
+      "name": "voxora.work 3",
+      "webhookId": "22b8346a-52b3-494c-adde-f7ca49baba66",
+      "credentials": {
+        "smtp": {
+          "id": "LPs6DMsawfIPeuqI",
+          "name": "voxora.work 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Ruby Walker\" <ruby@voxora.work>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nRuby | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4640,
+        4224
+      ],
+      "id": "f76c025a-81cd-4fc6-9b1f-cfac2c0d136b",
+      "name": "voxora.work 4",
+      "webhookId": "174f0eb4-dc4e-460b-a488-1e1958aab2ae",
+      "credentials": {
+        "smtp": {
+          "id": "PPqNMDbBHMxiQPgh",
+          "name": "voxora.work 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Stella Carter\" <stella@voxora.work>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nStella | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4640,
+        4400
+      ],
+      "id": "f840b3ee-4b0f-4872-bea9-a1e77ab74b90",
+      "name": "voxora.work 5",
+      "webhookId": "f4dc0353-b5da-4e56-ad0b-3ab492969b2f",
+      "credentials": {
+        "smtp": {
+          "id": "UABcmWJQZj6TuxAT",
+          "name": "voxora.work 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Alice Harper\" <alice@voxora.works>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nAlice | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4880,
+        3696
+      ],
+      "id": "b17e6290-6e14-4789-98e9-4489733e2e41",
+      "name": "voxora.works 1",
+      "webhookId": "7961722c-f58e-4abe-ab47-177cb9d52025",
+      "credentials": {
+        "smtp": {
+          "id": "TGF0p5uWoWRoIL1f",
+          "name": "voxora.works 1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Eva Sullivan\" <eva@voxora.works>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nEva | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4880,
+        3872
+      ],
+      "id": "7a9a66e1-63c3-4947-b946-e3740b742632",
+      "name": "voxora.works 2",
+      "webhookId": "19823bef-b06b-4614-ab26-6165098918df",
+      "credentials": {
+        "smtp": {
+          "id": "a45HMkZUUMOgZvrs",
+          "name": "voxora.works 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Julia Monroe\" <julia@voxora.works>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nJulia | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4880,
+        4048
+      ],
+      "id": "51de5f48-bbee-4350-916a-b72fca990ee0",
+      "name": "voxora.works 3",
+      "webhookId": "381872c4-b3d5-4e2d-9f0a-9b5fb0d9bdd8",
+      "credentials": {
+        "smtp": {
+          "id": "18cJz2hv4lfMf5Vz",
+          "name": "voxora.works 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Leah Simmons\" <leah@voxora.works>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nLeah | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4880,
+        4224
+      ],
+      "id": "981fba45-f692-4a1d-b17f-1ca297932c16",
+      "name": "voxora.works 4",
+      "webhookId": "64935f6f-879e-4e92-9397-35e4ef9c2b3c",
+      "credentials": {
+        "smtp": {
+          "id": "wJo7ocCwF6RsWLnG",
+          "name": "voxora.works 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "\"Sarah Donovan\" <sarah@voxora.works>",
+        "toEmail": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.emailBody }}\n\nSarah | Voxora",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4880,
+        4400
+      ],
+      "id": "82befca1-c3be-4ff1-b060-8d1ab7fdec78",
+      "name": "voxora.works 5",
+      "webhookId": "0038ad8f-f9be-4fde-a75b-3cb03c2b7bf8",
+      "credentials": {
+        "smtp": {
+          "id": "D1jS9NHg9qdPwbax",
+          "name": "voxora.works 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://pocijnvpsxivxvvzfiev.supabase.co/rest/v1/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY2lqbnZwc3hpdnh2dnpmaWV2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU2Njc3NSwiZXhwIjoyMDk4MTQyNzc1fQ.SYZASZn6MPMIZ8jJpa3_dNLOIoHi_Uqp7snii9RWjIM"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Prefer",
+              "value": "return=minimal"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"campaign_id\": 6,\n  \"first_name\": \"{{ $('Get row(s) in sheet').item.json['First Name'] }}\",\n  \"company\": \"{{ $('Get row(s) in sheet').item.json['Company'] }}\",\n  \"email\": \"{{ $('Get row(s) in sheet').item.json['Email'] }}\",\n  \"status\": \"sent\",\n  \"template\": \"{{ ['A','B','C'][($('Loop Over Items2').context['currentRunIndex'] % 3)] }}\",\n  \"sender\": \"{{ ['voxora.agency 1', 'voxora.agency 2', 'voxora.agency 3', 'voxora.agency 4', 'voxora.agency 5', 'voxora.team 1', 'voxora.team 2', 'voxora.team 3', 'voxora.team 4', 'voxora.team 5', 'voxora.work 1', 'voxora.work 2', 'voxora.work 3', 'voxora.work 4', 'voxora.work 5', 'voxora.works 1', 'voxora.works 2', 'voxora.works 3', 'voxora.works 4', 'voxora.works 5'][$('Loop Over Items2').context['currentRunIndex'] % 20] }}\",\n  \"sent_at\": \"{{ $now }}\"\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        5120,
+        4256
+      ],
+      "id": "86537fa6-60ec-42ef-9a66-6404b39a82c9",
+      "name": "Supabase Insert"
+    },
+    {
+      "parameters": {
+        "amount": 7
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5360,
+        4304
+      ],
+      "id": "e58c7e4f-4cba-4a03-91d8-2cf70de8b1c4",
+      "name": "Wait",
+      "webhookId": "snp-wait-wh-001"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Template X",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Template X": {
+      "main": [
+        [
+          {
+            "node": "Switch Inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Inbox": {
+      "main": [
+        [
+          {
+            "node": "voxora.agency 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.agency 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.agency 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.agency 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.agency 5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.team 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.team 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.team 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.team 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.team 5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.work 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.work 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.work 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.work 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.work 5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.works 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.works 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.works 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.works 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "voxora.works 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.agency 1": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.agency 2": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.agency 3": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.agency 4": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.agency 5": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.team 1": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.team 2": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.team 3": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.team 4": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.team 5": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.work 1": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.work 2": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.work 3": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.work 4": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.work 5": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.works 1": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.works 2": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.works 3": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.works 4": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "voxora.works 5": {
+      "main": [
+        [
+          {
+            "node": "Supabase Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Insert": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a85adb1f-d47b-4e3a-9517-029d94de737b",
+  "meta": {
+    "instanceId": "38abbf6de4fa28b9f23808e040acf88f9861e9f835a8502479628a752ac8e80e"
+  },
+  "id": "F2SK7nia1i3OhAeU",
+  "tags": []
+}
